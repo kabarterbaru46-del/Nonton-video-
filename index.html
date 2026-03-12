@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Streamer Pro</title>
+    <style>
+        body { background: #0f0f0f; color: white; font-family: sans-serif; margin: 0; padding: 15px; text-align: center; }
+        .container { max-width: 600px; margin: auto; }
+        input { width: 100%; padding: 12px; box-sizing: border-box; border-radius: 8px; border: 1px solid #333; background: #222; color: white; margin-bottom: 10px; }
+        button { width: 100%; padding: 12px; background: #ff0000; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .video-box { margin-top: 20px; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid #333; }
+        video { width: 100%; display: block; }
+        .share-info { margin-top: 15px; font-size: 12px; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>V-Streamer</h2>
+        <input type="text" id="videoLink" placeholder="Tempel link .mp4 di sini...">
+        <button onclick="playVideo()">PUTAR & SHARE</button>
+        
+        <div class="video-box">
+            <video id="mainPlayer" controls referrerpolicy="no-referrer"></video>
+        </div>
+        
+        <div class="share-info" id="shareLink"></div>
+    </div>
+
+    <script>
+        function playVideo() {
+            const link = document.getElementById('videoLink').value;
+            const player = document.getElementById('mainPlayer');
+            const shareBox = document.getElementById('shareLink');
+            
+            if(link) {
+                player.src = link;
+                player.play();
+                // Membuat link share otomatis
+                const currentUrl = window.location.href.split('?')[0];
+                const shareUrl = currentUrl + "?v=" + encodeURIComponent(link);
+                shareBox.innerHTML = "Link share: <br><small>" + shareUrl + "</small>";
+            }
+        }
+
+        // Cek jika ada video dari link share
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            const videoParam = params.get('v');
+            if(videoParam) {
+                document.getElementById('videoLink').value = videoParam;
+                playVideo();
+            }
+        }
+    </script>
+</body>
+</html>
